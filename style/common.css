@@ -1,0 +1,298 @@
+/* 변수 */
+:root {
+    /* --대상-용도:반복속성값; */
+    /* 글자 크기 */
+    --text-title70:4.375rem;
+    --text-subtitle40:2.5rem;
+    --text-contents31:1.938rem;   
+    --text-contents24:1.5rem;
+    --text-contents21:1.313rem;
+    --text-menu18:1.125rem;
+    --text-sub16:1rem;
+    --text-sub14:0.875rem;
+    --text-sub12:0.75rem;
+    --text-sub10:0.625rem;
+    /* 행간 */
+    --line-title90:90%;
+    --line-contents150:150%;
+    /* 자간 */
+    --letter-minus2:-0.02rem;
+    /* 굵기 */
+    --weight-medium:500;
+    --weight-bold:700;
+    --weight-semibold:600;
+    /* 색상 */
+    --color-black:#000;
+    --color-white:#fff;
+    --color-brown:#642c10;
+    --color-red:#d43936;
+    --color-blue:#1d356d;
+    --color-gray:#444;
+    --color-lightgrey:#aaa;
+    --color-lightblue:#36b4e5;
+    --color-gray2:#ddd;
+    --color-gray3:#fcfcfc;
+    --color-yellow:#F3C300;
+    --color-gray4:#f1f1f1;
+    --color-gray5:#808080;
+    --color-gary6:#eee;
+    /* 레이아웃 정보 */
+    --width-desktop-1140:1140px;
+    --width-desktop:1440px;
+    --margin-desktop-1-r:80px;
+}
+/* header 포함 공통 */
+body,html {scroll-behavior:smooth;}
+#wrap {padding-top:92px;}
+#wrap header {
+    /* width: 100%; 블록의 기본값 생략 가능*/
+    padding:0 80px;
+    height: 92px;
+    display:flex;
+    flex-flow:row nowrap; /* 메인축 수평, 줄바꿈 안함 */
+    justify-content:space-between; /* 메인축 정렬(양쪽 끝) */
+    align-items: center; /* 교차축(수직) 가운데 */
+    position:fixed; left:0; top:0;
+    z-index:900;
+    width: 100%;
+    background:#fff;
+}
+#wrap header h1 {}
+#wrap header h1 a {
+    font-size:var(--text-menu18);
+}
+#wrap header h1 a img {}
+#wrap header nav {
+    /* height: 100% */
+}
+#wrap header nav .gnb {
+    display:flex; /* 자식 li 정렬을 위한 값 */
+    flex-flow:row nowrap;
+    gap:70px;
+    justify-content: center;
+}
+#wrap header nav .gnb > li {}
+#wrap header nav .gnb > li:hover .lnb {display:flex;}
+#wrap header nav .gnb > li .lnb {
+    background:rgb(255, 255, 255,0.7);
+    /*  교차시키기, 중첩순서 */
+    position:absolute; 
+    z-index: 90;
+    width: 100%; /* absoulte와 함께 w100%가 있으면 부모(position)의 너비와 같다는 뜻 */
+    left:0; /* absoulte와 함께 좌표가 있다면 부모(pst)기준 좌표 설정 */
+    top:92px;
+    display:flex;
+    flex-flow:row nowrap;
+    justify-content:center;
+    gap:150px;
+    padding: 45px 0;
+    display:none;
+}
+#wrap header nav .gnb > li .lnb > li {
+    display:flex;
+    flex-flow:column nowrap;
+    gap:15px;
+    text-align: center;
+}
+#wrap header nav .gnb > li .lnb > li > a {
+    font-weight:600;
+}
+#wrap header nav .gnb > li .lnb > li > .lnb_depth2 {
+    display:flex;
+    flex-flow:column nowrap;
+    align-items:center;
+    gap:10px;
+}
+#wrap header nav .gnb > li .lnb li .lnb_depth2 > li {
+    font-size:var(--text-contents21);
+}
+#wrap header nav .gnb > li .lnb li .lnb_depth2 li a {
+    font-weight: 400;
+    font-size:var(--text-menu18);
+}
+#wrap header nav .gnb > li:nth-child(5) .lnb {}
+#wrap header nav .gnb > li .lnb li {
+}
+#wrap header nav .gnb > li .lnb li a {
+    /* line-height: 108px; */
+    font-size:var(--text-menu18);
+    display:inline-block;
+    font-weight: var(--weight-semibold);
+    width: 100%;
+}
+#wrap header nav .gnb > li > a {
+    display:inline-block;
+    line-height: 92px;
+}
+#wrap header .right_menu {
+    display:flex;
+    flex-flow:row nowrap;
+    /* gap:40px; */
+    align-items: center;
+}
+#wrap header .right_menu > li:first-child {
+    display:flex;
+    flex-flow:row nowrap;
+    /* gap:40px; */
+}
+#wrap header .right_menu > li:nth-child(2) {
+    margin:0 40px 0 0;
+    position:relative;
+}
+#wrap header .right_menu > li:first-child::after {
+    content:'';display:block;
+    width: 1px; height: 13px;
+    background-color: var(--color-grey);
+    margin:0 40px;
+}
+#wrap header .right_menu > li {}
+#wrap header .right_menu > li > a {
+    font-size:var(--text-sub12);
+}
+#wrap header .right_menu > li > a img {}
+/* 언어선택 시 활성화 디자인 */
+/* 두번째 li에 마우스 올렸을 때 언어선택 보이기 */
+#wrap header .right_menu li:nth-child(2):hover .lang_select {
+    display: flex;
+}
+#wrap header .right_menu li:nth-child(2) .lang_select {
+    background-color: aquamarine;
+    /* 형제 또는 부모와 겹치는 디자인 요소는 -> absolute */
+    position:absolute; z-index:100;/* 0~999 */
+    display: flex;
+    flex-flow:column nowrap;
+    gap:10px;
+    /* 초기 숨기기 */
+    display:none;
+}
+#wrap header .right_menu li:nth-child(2) .lang_select a {
+    width:40px; line-height:40px;
+    background-color: #fff;
+    border:1px solid #aaa; text-align:center;
+    border-radius: 50%; /* 크기 달라질때마다 수정할 필요 x */
+    font-size: var(--text-sub12);
+}
+#wrap header .right_menu li:nth-child(2) .lang_select a.kr {}
+#wrap header .right_menu li:nth-child(2) .lang_select a.en {}
+#wrap header .right_menu li:nth-child(2) .lang_select a.cn {}
+/* --------------------------------------------푸터 다시 해보기 ------- */
+footer {
+    background: #fff;
+    padding: 30px 0;
+    font-size: 14px;
+    color: #555;
+    border-top: 1px solid #eee;
+}
+footer .ft_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+footer .ft_top ul {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+footer .ft_top ul li a {
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+}
+footer .ft_top ul li a strong {
+    color: #0072ce; /* 파란색 */
+    font-weight: bold;
+}
+footer .ft_top ul li:nth-child(2) a strong {
+    color: #d32f2f; /* 빨간색 */
+}
+footer .ft_top ul li img {
+    height: 40px;
+    display: block;
+}
+/* 오른쪽 선택박스 */
+footer .ft_select {
+    display: flex;
+    gap: 20px;
+}
+footer .family_site > li:first-child a,
+footer .sitemap_wrap > li:first-child {
+    border: 1px solid #ccc;
+    padding: 8px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    display: block;
+    min-width: 150px;
+    text-align: center;
+    border-radius: 4px;
+    background: #fff;
+    color: #333;
+    position: relative;
+}
+footer .family_site .family_list {
+    display: none;
+    position: absolute;
+    top: 40px;
+    left: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    z-index: 10;
+}
+footer .family_site:hover .family_list {
+    display: block;
+}
+footer .family_site .family_list li {
+    padding: 8px 15px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+footer .family_site .family_list li:hover {
+    background: #f5f5f5;
+}
+footer .sitemap_wrap .sitemap_list {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 40px;
+    width: 300px;
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    z-index: 10;
+}
+footer .sitemap_wrap:hover .sitemap_list {
+    display: block;
+}
+footer .sitemap_wrap .sitemap_list h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+footer .sitemap_wrap .sitemap_list .close {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    border: none;
+    background: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+footer address {
+    max-width: 1280px;
+    margin: 20px auto 10px;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #666;
+}
+footer .company_info {
+    max-width: 1280px;
+    margin: 0 auto;
+    font-size: 13px;
+    color: #999;
+}
